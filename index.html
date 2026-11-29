@@ -519,7 +519,7 @@ footer strong {
         ⏳ TIME IS RUNNING OUT!
         START YOUR PRACTICE TODAY!
         • GRADE 12 PHYSICS BOARD EXAM:
-        17 FEBRUARY 2027
+        16 FEBRUARY 2027
         • PRACTICE DAILY!
         • REVISE EVERY CHAPTER!
         • YOUR SUCCESS STARTS TODAY!
@@ -529,7 +529,7 @@ footer strong {
         ⏳ TIME IS RUNNING OUT!
         START YOUR PRACTICE TODAY!
         • GRADE 12 PHYSICS BOARD EXAM:
-        17 FEBRUARY 2027
+        16 FEBRUARY 2027
         • PRACTICE DAILY!
         • REVISE EVERY CHAPTER!
         • YOUR SUCCESS STARTS TODAY!
@@ -650,7 +650,7 @@ footer strong {
     <h2>YOUR EXAM IS APPROACHING!</h2>
 
     <div class="exam-date">
-      17 FEBRUARY 2027
+      16 FEBRUARY 2027
     </div>
 
     <div class="countdown-grid">
@@ -833,7 +833,7 @@ footer strong {
   <!-- Countdown Section -->
   <div class="countdown-section">
     <p class="label">BOARD EXAM COUNTDOWN</p>
-    <h2>17 FEBRUARY 2027</h2>
+    <h2>16 FEBRUARY 2027</h2>
 
     <div class="countdown-grid">
       <div class="count-box">
@@ -1056,13 +1056,14 @@ function startLab() {
 
 /* ===============================
    LIVE COUNTDOWN SYSTEM
-   EXAM DATE: 17 FEBRUARY 2027
+   EXAM DATE: 16 FEBRUARY 2027
 ================================ */
 
 function updateCountdown() {
 
-  // Browser local time
-  const examDate = new Date(2027, 1, 17, 0, 0, 0);
+  // Browser local time (Year, Month-1, Day)
+  // Month is 1 (February) because January is 0
+  const examDate = new Date(2027, 1, 16, 0, 0, 0);
 
   const now = new Date();
 
