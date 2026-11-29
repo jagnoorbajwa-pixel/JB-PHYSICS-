@@ -8,8 +8,36 @@
 
 <style>
 /* ===============================
-   GLOBAL DESIGN
+   GLOBAL DESIGN & THEME VARIABLES
 ================================ */
+
+:root {
+  /* Daylight Mode Colors */
+  --bg-color: #f4f7fc;
+  --text-color: #1e293b;
+  --header-bg: linear-gradient(120deg, #1e293b, #3b5998);
+  --card-bg: #ffffff;
+  --card-text: #475569;
+  --section-heading: #172554;
+  --hero-bg: linear-gradient(135deg, #e0f2fe, #ede9fe);
+  --drive-bg: #ffffff;
+  --nav-bg: #172554;
+  --drive-iframe-bg: #f8fafc;
+}
+
+/* Moonlight (Dark) Mode Colors */
+body.dark-mode {
+  --bg-color: #0f172a; /* Deep midnight blue */
+  --text-color: #f1f5f9; /* Soft white */
+  --header-bg: linear-gradient(120deg, #020617, #1e293b);
+  --card-bg: #1e293b; /* Lighter navy for cards */
+  --card-text: #cbd5e1;
+  --section-heading: #fbbf24; /* Gold heading */
+  --hero-bg: linear-gradient(135deg, #1e293b, #334155);
+  --drive-bg: #1e293b;
+  --nav-bg: #020617;
+  --drive-iframe-bg: #1e293b;
+}
 
 * {
   margin: 0;
@@ -19,9 +47,10 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f4f7fc;
-  color: #172033;
+  background: var(--bg-color);
+  color: var(--text-color);
   line-height: 1.6;
+  transition: background 0.4s, color 0.4s;
 }
 
 html {
@@ -29,39 +58,73 @@ html {
 }
 
 /* ===============================
-   MUSIC PLAYER BUTTON
+   THEME TOGGLE BUTTON
 ================================ */
 
-#music-btn {
+#theme-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 2px solid #fbbf24;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#theme-btn:hover {
+  transform: scale(1.1);
+}
+
+/* ===============================
+   MUSIC PLAYER CONTROLS
+================================ */
+
+#music-controls {
   position: fixed;
   bottom: 20px;
   right: 20px;
   z-index: 999;
   background: #172554;
-  color: #fbbf24;
   border: 2px solid #fbbf24;
   border-radius: 50px;
-  padding: 12px 20px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-  transition: 0.3s;
+  padding: 8px 15px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
 }
 
-#music-btn:hover {
-  background: #fbbf24;
-  color: #172554;
-  transform: scale(1.05);
+#music-controls button {
+  background: transparent;
+  border: none;
+  color: #fbbf24;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-#music-btn.playing {
-  background: #dc2626;
+#music-controls button:hover {
+  transform: scale(1.2);
   color: white;
-  border-color: white;
+}
+
+#music-btn {
+  font-size: 15px !important;
+  font-weight: bold;
+  gap: 5px;
 }
 
 /* ===============================
@@ -98,14 +161,8 @@ html {
 }
 
 @keyframes flashCounter {
-  0%, 100% {
-    background: #dc2626;
-    color: white;
-  }
-  50% {
-    background: #fbbf24;
-    color: #111827;
-  }
+  0%, 100% { background: #dc2626; color: white; }
+  50% { background: #fbbf24; color: #111827; }
 }
 
 .ticker-window {
@@ -141,10 +198,11 @@ html {
 ================================ */
 
 header {
-  background: linear-gradient(120deg, #111827, #263b70);
+  background: var(--header-bg);
   color: white;
   text-align: center;
   padding: 35px 15px;
+  transition: background 0.3s;
 }
 
 .logo {
@@ -175,7 +233,7 @@ header p {
 ================================ */
 
 nav {
-  background: #172554;
+  background: var(--nav-bg);
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -183,6 +241,7 @@ nav {
   top: 0;
   z-index: 100;
   box-shadow: 0 3px 10px #0002;
+  transition: background 0.3s;
 }
 
 nav button {
@@ -233,13 +292,14 @@ nav button.active {
 .hero {
   text-align: center;
   padding: 65px 20px;
-  background: linear-gradient(135deg, #dbeafe, #ede9fe);
+  background: var(--hero-bg);
   border-radius: 18px;
+  transition: background 0.3s;
 }
 
 .hero h1 {
   font-size: 36px;
-  color: #172554;
+  color: var(--section-heading);
 }
 
 .hero h2 {
@@ -250,7 +310,7 @@ nav button.active {
 .hero p {
   max-width: 650px;
   margin: 15px auto;
-  color: #475569;
+  color: var(--card-text);
 }
 
 .main-button {
@@ -350,8 +410,9 @@ nav button.active {
 .section-heading {
   text-align: center;
   font-size: 28px;
-  color: #172554;
+  color: var(--section-heading);
   margin: 25px 0;
+  transition: color 0.3s;
 }
 
 .cards {
@@ -362,27 +423,33 @@ nav button.active {
 }
 
 .card {
-  background: white;
+  background: var(--card-bg);
   padding: 24px;
   border-radius: 13px;
-  box-shadow: 0 4px 14px #00000010;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
   border-top: 4px solid #2563eb;
   transition: 0.3s;
 }
 
+body.dark-mode .card {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+}
+
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 7px 20px #00000020;
+  box-shadow: 0 7px 20px rgba(0,0,0,0.15);
 }
 
 .card h3 {
-  color: #172554;
+  color: var(--section-heading);
   margin-bottom: 10px;
+  transition: color 0.3s;
 }
 
 .card p {
-  color: #64748b;
+  color: var(--card-text);
   font-size: 14px;
+  transition: color 0.3s;
 }
 
 .resource-link {
@@ -406,7 +473,7 @@ nav button.active {
 ================================ */
 
 .download-card {
-  background: white;
+  background: var(--card-bg);
   padding: 20px;
   margin: 12px 0;
   border-radius: 10px;
@@ -415,7 +482,12 @@ nav button.active {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  box-shadow: 0 3px 10px #00000010;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  transition: background 0.3s;
+}
+
+body.dark-mode .download-card {
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
 }
 
 /* ===============================
@@ -471,21 +543,43 @@ footer strong {
   .top-counter { padding: 10px 8px; font-size: 10px; }
   .top-counter span { font-size: 13px; }
   
-  #music-btn {
+  #music-controls {
     bottom: 15px;
     right: 15px;
-    padding: 10px 15px;
-    font-size: 13px;
+    padding: 6px 12px;
+    gap: 8px;
+  }
+
+  #theme-btn {
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
   }
 }
 
 /* Custom style for Drive Embed */
 .drive-container {
-  background: white; 
+  background: var(--drive-bg); 
   padding: 20px; 
   border-radius: 13px; 
-  box-shadow: 0 4px 14px #00000010; 
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05); 
   margin-top: 20px;
+  transition: background 0.3s;
+}
+
+body.dark-mode .drive-container {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+}
+
+.drive-iframe {
+  width: 100%; 
+  height: 600px; 
+  border: 1px solid #cbd5e1; 
+  border-radius: 8px; 
+  background: var(--drive-iframe-bg);
+  transition: background 0.3s, border 0.3s;
 }
 </style>
 </head>
@@ -493,17 +587,25 @@ footer strong {
 <body>
 
 <!-- ===============================
-     MUSIC PLAYER
+     THEME & MUSIC PLAYER
 ================================ -->
 
+<!-- Day/Night Toggle Button -->
+<button id="theme-btn" onclick="toggleTheme()">🌙</button>
+
+<!-- Audio Player -->
 <audio id="bg-music" loop>
-  <!-- Replace this with your exact file name -->
   <source src="Jheelay.mp3" type="audio/mpeg">
 </audio>
 
-<button id="music-btn" onclick="toggleMusic()">
-  <span id="music-icon">🎵</span> <span id="music-text">Play Music</span>
-</button>
+<!-- Music Controls -->
+<div id="music-controls">
+  <button onclick="playBack()" title="Restart">⏮️</button>
+  <button id="music-btn" onclick="toggleMusic()">
+    <span id="music-icon">🎵</span> <span id="music-text">Play</span>
+  </button>
+  <button onclick="playNext()" title="Next">⏭️</button>
+</div>
 
 
 <!-- ===============================
@@ -661,8 +763,8 @@ footer strong {
   </div>
 
   <div class="drive-container">
-    <h3 style="color: #172554; text-align: center; margin-bottom: 20px; font-size: 22px;">Chapter-wise Resources & Notes</h3>
-    <iframe src="https://drive.google.com/embeddedfolderview?id=1JGdxgBKFxXw2s1zO5eGEsG-ZfdluZRSo#list" style="width: 100%; height: 600px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;" frameborder="0"></iframe>
+    <h3 style="color: var(--section-heading); text-align: center; margin-bottom: 20px; font-size: 22px;">Chapter-wise Resources & Notes</h3>
+    <iframe class="drive-iframe" src="https://drive.google.com/embeddedfolderview?id=1JGdxgBKFxXw2s1zO5eGEsG-ZfdluZRSo#list" frameborder="0"></iframe>
   </div>
 </section>
 
@@ -723,6 +825,23 @@ footer strong {
 <script>
 
 /* ===============================
+   DAY / NIGHT MODE TOGGLE
+================================ */
+function toggleTheme() {
+  const body = document.body;
+  const themeBtn = document.getElementById('theme-btn');
+  
+  body.classList.toggle('dark-mode');
+  
+  if (body.classList.contains('dark-mode')) {
+    themeBtn.textContent = '☀️'; // Changes to sun icon in dark mode
+  } else {
+    themeBtn.textContent = '🌙'; // Changes to moon icon in light mode
+  }
+}
+
+
+/* ===============================
    MUSIC PLAYER FUNCTION
 ================================ */
 const audio = document.getElementById('bg-music');
@@ -733,14 +852,30 @@ const musicIcon = document.getElementById('music-icon');
 function toggleMusic() {
   if (audio.paused) {
     audio.play();
-    musicBtn.classList.add('playing');
-    musicText.textContent = "Stop Music";
+    musicText.textContent = "Stop";
     musicIcon.textContent = "⏸️";
   } else {
     audio.pause();
-    musicBtn.classList.remove('playing');
-    musicText.textContent = "Play Music";
+    musicText.textContent = "Play";
     musicIcon.textContent = "🎵";
+  }
+}
+
+function playNext() {
+  audio.currentTime = 0;
+  if (audio.paused) {
+    audio.play();
+    musicText.textContent = "Stop";
+    musicIcon.textContent = "⏸️";
+  }
+}
+
+function playBack() {
+  audio.currentTime = 0;
+  if (audio.paused) {
+    audio.play();
+    musicText.textContent = "Stop";
+    musicIcon.textContent = "⏸️";
   }
 }
 
@@ -778,7 +913,7 @@ function startLab() {
    LIVE COUNTDOWN SYSTEM (16 FEB 2027)
 ================================ */
 function updateCountdown() {
-  const examDate = new Date(2027, 1, 16, 0, 0, 0); // Feb 16, 2027
+  const examDate = new Date(2027, 1, 16, 0, 0, 0); 
   const now = new Date();
   let difference = examDate.getTime() - now.getTime();
 
