@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -489,6 +488,14 @@ footer strong {
   }
 }
 
+/* Custom style for Drive Embed */
+.drive-container {
+  background: white; 
+  padding: 20px; 
+  border-radius: 13px; 
+  box-shadow: 0 4px 14px #00000010; 
+  margin-top: 20px;
+}
 </style>
 </head>
 
@@ -817,106 +824,53 @@ footer strong {
 
 
 <!-- GRADE 12 CBSE -->
-
 <section id="grade12" class="page-section">
 
   <h2 class="section-heading">
     GRADE 12 PHYSICS – CBSE BOARD PREPARATION
   </h2>
 
+  <!-- Countdown Section -->
   <div class="countdown-section">
-
     <p class="label">BOARD EXAM COUNTDOWN</p>
-
     <h2>17 FEBRUARY 2027</h2>
 
     <div class="countdown-grid">
-
       <div class="count-box">
         <strong id="days2">000</strong>
         <span>DAYS</span>
       </div>
-
       <div class="count-box">
         <strong id="hours2">00</strong>
         <span>HOURS</span>
       </div>
-
       <div class="count-box">
         <strong id="minutes2">00</strong>
         <span>MINUTES</span>
       </div>
-
       <div class="count-box">
         <strong id="seconds2">00</strong>
         <span>SECONDS</span>
       </div>
-
     </div>
 
     <div class="countdown-message">
       DON'T WAIT! PRACTICE TODAY!
     </div>
-
   </div>
 
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>01. Electrostatics</h3>
-      <p>Electric Charges and Fields, Electrostatic Potential and Capacitance.</p>
-      <a href="#" class="resource-link">ADD NOTES LINK</a>
-    </div>
-
-    <div class="card">
-      <h3>02. Current Electricity</h3>
-      <p>Current, resistance, circuits and electrical measurements.</p>
-      <a href="#" class="resource-link">ADD NOTES LINK</a>
-    </div>
-
-    <div class="card">
-      <h3>03. Magnetic Effects</h3>
-      <p>Moving Charges and Magnetism, Magnetism and Matter.</p>
-      <a href="#" class="resource-link">ADD NOTES LINK</a>
-    </div>
-
-    <div class="card">
-      <h3>04. EMI and AC</h3>
-      <p>Electromagnetic Induction and Alternating Current.</p>
-      <a href="#" class="resource-link">ADD NOTES LINK</a>
-    </div>
-
-    <div class="card">
-      <h3>05. Electromagnetic Waves</h3>
-      <p>Properties and electromagnetic spectrum.</p>
-      <a href="#" class="resource-link">ADD NOTES LINK</a>
-    </div>
-
-    <div class="card">
-      <h3>06. Optics</h3>
-      <p>Ray Optics and Wave Optics.</p>
-      <a href="#" class="resource-link">ADD NOTES LINK</a>
-    </div>
-
-    <div class="card">
-      <h3>07. Dual Nature</h3>
-      <p>Photoelectric effect and matter waves.</p>
-      <a href="#" class="resource-link">ADD NOTES LINK</a>
-    </div>
-
-    <div class="card">
-      <h3>08. Atoms and Nuclei</h3>
-      <p>Atomic models, radioactivity and nuclear energy.</p>
-      <a href="#" class="resource-link">ADD NOTES LINK</a>
-    </div>
-
-    <div class="card">
-      <h3>09. Semiconductor Electronics</h3>
-      <p>Semiconductor devices and applications.</p>
-      <a href="#" class="resource-link">ADD NOTES LINK</a>
-    </div>
-
+  <!-- AUTOMATIC GOOGLE DRIVE FOLDER VIEW -->
+  <div class="drive-container">
+    <h3 style="color: #172554; text-align: center; margin-bottom: 20px; font-size: 22px;">
+      Chapter-wise Resources & Notes
+    </h3>
+    
+    <!-- The iframe pulls the folder directly from Google Drive -->
+    <iframe 
+      src="https://drive.google.com/embeddedfolderview?id=1JGdxgBKFxXw2s1zO5eGEsG-ZfdluZRSo#list" 
+      style="width: 100%; height: 600px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;" 
+      frameborder="0">
+    </iframe>
   </div>
 
 </section>
