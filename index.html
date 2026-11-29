@@ -590,20 +590,14 @@ body.dark-mode .drive-container {
      THEME & MUSIC PLAYER
 ================================ -->
 
-<!-- Day/Night Toggle Button -->
 <button id="theme-btn" onclick="toggleTheme()">🌙</button>
 
-<!-- Audio Player -->
-<audio id="bg-music" loop>
-  <source src="Jheelay.mp3" type="audio/mpeg">
-</audio>
-   <audio id="bg-music" loop>
-  <source src="Tere Layi - Nirvair Pannu.mp3" type="audio/mpeg">
-</audio>
+<!-- Audio Player (No source tags here, JS handles it) -->
+<audio id="bg-music"></audio>
 
 <!-- Music Controls -->
 <div id="music-controls">
-  <button onclick="playBack()" title="Restart">⏮️</button>
+  <button onclick="playBack()" title="Previous">⏮️</button>
   <button id="music-btn" onclick="toggleMusic()">
     <span id="music-icon">🎵</span> <span id="music-text">Play</span>
   </button>
@@ -837,9 +831,9 @@ function toggleTheme() {
   body.classList.toggle('dark-mode');
   
   if (body.classList.contains('dark-mode')) {
-    themeBtn.textContent = '☀️'; // Changes to sun icon in dark mode
+    themeBtn.textContent = '☀️'; 
   } else {
-    themeBtn.textContent = '🌙'; // Changes to moon icon in light mode
+    themeBtn.textContent = '🌙'; 
   }
 }
 
@@ -851,6 +845,19 @@ const audio = document.getElementById('bg-music');
 const musicBtn = document.getElementById('music-btn');
 const musicText = document.getElementById('music-text');
 const musicIcon = document.getElementById('music-icon');
+
+// PLAYLIST: Make sure these names match your GitHub files exactly!
+const playlist = [
+  "Jheelay.mp3",
+  "Tere-Layi.mp3"
+];
+let currentSongIndex = 0;
+
+// Load the first song
+audio.src = playlist[currentSongIndex];
+
+// Automatically play next when a song ends
+audio.addEventListener('ended', playNext);
 
 function toggleMusic() {
   if (audio.paused) {
@@ -865,21 +872,19 @@ function toggleMusic() {
 }
 
 function playNext() {
-  audio.currentTime = 0;
-  if (audio.paused) {
-    audio.play();
-    musicText.textContent = "Stop";
-    musicIcon.textContent = "⏸️";
-  }
+  currentSongIndex = (currentSongIndex + 1) % playlist.length;
+  audio.src = playlist[currentSongIndex];
+  audio.play();
+  musicText.textContent = "Stop";
+  musicIcon.textContent = "⏸️";
 }
 
 function playBack() {
-  audio.currentTime = 0;
-  if (audio.paused) {
-    audio.play();
-    musicText.textContent = "Stop";
-    musicIcon.textContent = "⏸️";
-  }
+  currentSongIndex = (currentSongIndex - 1 + playlist.length) % playlist.length;
+  audio.src = playlist[currentSongIndex];
+  audio.play();
+  musicText.textContent = "Stop";
+  musicIcon.textContent = "⏸️";
 }
 
 
