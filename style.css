@@ -1,100 +1,35 @@
-/* ---------- Announcement Bar / Ticker ---------- */
-.announcement-bar {
-  width: 100%;
-  overflow: hidden;
-  background: #111827;
-  color: #ffffff;
-  padding: 13px 0;
-  white-space: nowrap;
+
+function startLab() {
+    document.getElementById("message").textContent =
+        "Welcome to Jagnoor Physics Lab!";
 }
 
-.announcement-track {
-  display: flex;
-  width: max-content;
-  animation: ticker 25s linear infinite;
-}
+function updateCountdown() {
+  // February 17, 2027 at midnight
+  const examDate = new Date(2027, 1, 17, 0, 0, 0);
+  const now = new Date();
 
-.announcement-track span {
-  padding-right: 50px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  font-size: 15px;
-}
+  let difference = examDate - now;
 
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-/* ---------- Exam Countdown Section ---------- */
-.exam-countdown {
-  text-align: center;
-  padding: 35px 15px;
-  background: linear-gradient(135deg, #111827, #263b70);
-  color: white;
-}
-
-.countdown-label {
-  color: #fbbf24;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.exam-countdown h2 {
-  font-size: 30px;
-  margin: 12px 0;
-}
-
-.exam-date {
-  font-size: 22px;
-  font-weight: bold;
-  color: #fbbf24;
-}
-
-.countdown-grid {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin: 25px auto;
-}
-
-.count-box {
-  background: #ffffff;
-  color: #111827;
-  border-radius: 12px;
-  padding: 18px;
-  min-width: 85px;
-}
-
-.count-box strong {
-  display: block;
-  font-size: 32px;
-  color: #dc2626;
-}
-
-.count-box span {
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.exam-countdown h3 {
-  color: #fbbf24;
-}
-
-/* ---------- Responsive (max-width: 500px) ---------- */
-@media (max-width: 500px) {
-  .exam-countdown h2 {
-    font-size: 23px;
+  if (difference <= 0) {
+    document.querySelector(".countdown-grid").innerHTML =
+      "EXAM DAY HAS ARRIVED!";
+    return;
   }
-  .countdown-grid {
-    gap: 8px;
-  }
-  .count-box {
-    min-width: 65px;
-    padding: 12px 8px;
-  }
-  .count-box strong {
-    font-size: 25px;
-  }
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor((difference % 86400000) / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
 }
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
