@@ -1,4 +1,4 @@
-
+/* ---------- Announcement Bar / Ticker ---------- */
 .announcement-bar {
   width: 100%;
   overflow: hidden;
@@ -26,6 +26,7 @@
   to { transform: translateX(-50%); }
 }
 
+/* ---------- Exam Countdown Section ---------- */
 .exam-countdown {
   text-align: center;
   padding: 35px 15px;
@@ -81,6 +82,7 @@
   color: #fbbf24;
 }
 
+/* ---------- Responsive (max-width: 500px) ---------- */
 @media (max-width: 500px) {
   .exam-countdown h2 {
     font-size: 23px;
