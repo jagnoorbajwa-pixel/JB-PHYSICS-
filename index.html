@@ -27,12 +27,12 @@
 
 /* Moonlight (Dark) Mode Colors */
 body.dark-mode {
-  --bg-color: #0f172a; /* Deep midnight blue */
-  --text-color: #f1f5f9; /* Soft white */
+  --bg-color: #0f172a; 
+  --text-color: #f1f5f9; 
   --header-bg: linear-gradient(120deg, #020617, #1e293b);
-  --card-bg: #1e293b; /* Lighter navy for cards */
+  --card-bg: #1e293b; 
   --card-text: #cbd5e1;
-  --section-heading: #fbbf24; /* Gold heading */
+  --section-heading: #fbbf24; 
   --hero-bg: linear-gradient(135deg, #1e293b, #334155);
   --drive-bg: #1e293b;
   --nav-bg: #020617;
@@ -757,7 +757,7 @@ body.dark-mode .drive-container {
     <div class="countdown-message">DON'T WAIT! PRACTICE TODAY!</div>
   </div>
 
-    <div class="drive-container">
+  <div class="drive-container">
     <h3 style="color: var(--section-heading); text-align: center; margin-bottom: 10px; font-size: 22px;">Chapter-wise Resources & Notes</h3>
     
     <p style="text-align: center; color: #dc2626; font-weight: bold; font-size: 14px; margin-bottom: 15px;">
@@ -776,6 +776,8 @@ body.dark-mode .drive-container {
       Click on any chapter to view the notes. PDFs will open in your browser.
     </p>
   </div>
+</section> <!-- THIS WAS THE MISSING CLOSING TAG -->
+
 
 <!-- GRADE 12 ENTRANCE -->
 <section id="entrance" class="page-section">
@@ -857,12 +859,13 @@ const musicBtn = document.getElementById('music-btn');
 const musicText = document.getElementById('music-text');
 const musicIcon = document.getElementById('music-icon');
 
-// PLAYLIST: I added commas, and changed spaces to hyphens (-)
+// IMPORTANT: I kept the spaces in the file names here. 
+// If your songs on GitHub do NOT have spaces, change them to hyphens (e.g., "Tere-Layi.mp3")
 const playlist = [
   "Jheelay.mp3",
   "Tere Layi.mp3",
   "Aujla Szn.mp3",
-  "Straight Up.mp3",
+  "Straight Up.mp3"
 ];
 let currentSongIndex = 0;
 
