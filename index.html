@@ -138,34 +138,11 @@ html {
   border-bottom: 3px solid #fbbf24;
 }
 
-.top-counter {
-  flex-shrink: 0;
-  background: #dc2626;
-  color: white;
-  padding: 12px 15px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  z-index: 2;
-  animation: flashCounter 1s infinite;
-  line-height: 1.2;
-}
-
-.top-counter span {
-  display: block;
-  font-size: 18px;
-}
-
-@keyframes flashCounter {
-  0%, 100% { background: #dc2626; color: white; }
-  50% { background: #fbbf24; color: #111827; }
-}
-
 .ticker-window {
   flex: 1;
   overflow: hidden;
   white-space: nowrap;
+  padding: 15px 0; /* Added padding since the left counter is gone */
 }
 
 .ticker-track {
@@ -328,7 +305,7 @@ nav button.active {
 }
 
 /* ===============================
-   COUNTDOWN MAIN SECTION
+   COUNTDOWN MAIN SECTION (Used in Grade Tabs)
 ================================ */
 
 .countdown-section {
@@ -574,8 +551,6 @@ footer strong {
   .count-box { min-width: 72px; padding: 13px 8px; }
   .count-box strong { font-size: 26px; }
   .ticker-track span { font-size: 13px; }
-  .top-counter { padding: 10px 8px; font-size: 10px; }
-  .top-counter span { font-size: 13px; }
   
   /* On mobile, make cards always expanded because there is no mouse hover */
   .card { max-height: none; }
@@ -623,11 +598,6 @@ footer strong {
 ================================ -->
 
 <div class="top-exam-banner">
-  <div class="top-counter">
-    <span id="bannerDays">000</span>
-    CLASS 10<br>DAYS LEFT
-  </div>
-
   <div class="ticker-window">
     <div class="ticker-track">
       <span>
@@ -696,8 +666,6 @@ footer strong {
     <p>Guided by Jagnoor Singh, Physics Educator.</p>
     <button class="main-button" onclick="startLab()">ENTER PHYSICS LAB</button>
   </div>
-
-  <!-- Removed large countdown from home page -->
 
   <h2 class="section-heading">EXPLORE YOUR CLASS</h2>
   <div class="cards">
@@ -1457,16 +1425,12 @@ function updateCountdowns() {
     const m = Math.floor((diff10 / (1000 * 60)) % 60);
     const s = Math.floor((diff10 / 1000) % 60);
     
-    // Top Banner shows Class 10 countdown as requested
-    document.getElementById('bannerDays').textContent = String(d).padStart(3, '0');
-    
     // Grade 10 tab countdown
     document.getElementById('days10').textContent = d;
     document.getElementById('hours10').textContent = String(h).padStart(2, '0');
     document.getElementById('minutes10').textContent = String(m).padStart(2, '0');
     document.getElementById('seconds10').textContent = String(s).padStart(2, '0');
   } else {
-    document.getElementById('bannerDays').textContent = '000';
     document.querySelectorAll('#grade10 .countdown-grid').forEach(grid => {
       grid.innerHTML = '<h2>EXAM DAY HAS ARRIVED!</h2>';
     });
