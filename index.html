@@ -326,7 +326,7 @@ nav button.active {
 }
 
 /* ===============================
-   COUNTDOWN MAIN SECTION
+   COUNTDOWN MAIN SECTION (HORIZONTAL)
 ================================ */
 
 .countdown-section {
@@ -350,12 +350,23 @@ nav button.active {
   margin: 10px 0;
 }
 
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  flex-direction: row; /* Horizontal row */
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px auto;
+}
+
 .count-box {
   min-width: 105px;
   padding: 18px 12px;
   border-radius: 12px;
   background: white;
   color: #111827;
+  flex: 1;
+  max-width: 140px;
 }
 
 .count-box strong {
@@ -531,8 +542,8 @@ footer strong {
   .hero { padding: 40px 15px; }
   .hero h1 { font-size: 27px; }
   .countdown-section h2 { font-size: 22px; }
-  .count-box { min-width: 72px; padding: 13px 8px; }
-  .count-box strong { font-size: 26px; }
+  .count-box { min-width: 70px; padding: 10px 5px; }
+  .count-box strong { font-size: 24px; }
   .ticker-track span { font-size: 13px; }
   .top-counter { padding: 10px 8px; font-size: 10px; }
   .top-counter span { font-size: 13px; }
@@ -1248,9 +1259,24 @@ function loadChapters(gradeName, listElementId) {
       if (data) {
         for (const key in data) {
           const chapter = data[key];
-          const li = document.createElement('li');
-          li.innerHTML = `<a href="${chapter.link}" target="_blank">${chapter.title}</a>`;
-          listContainer.appendChild(li);
+          
+          // Check if the link has a comma (multiple files)
+          if (chapter.link && chapter.link.includes(',')) {
+            // Split the links by comma
+            const links = chapter.link.split(',');
+            
+            // Create a list item for each link
+            links.forEach((singleLink, index) => {
+              const li = document.createElement('li');
+              li.innerHTML = `<a href="${singleLink.trim()}" target="_blank">${chapter.title} (Part ${index + 1})</a>`;
+              listContainer.appendChild(li);
+            });
+          } else {
+            // If only one link, add it normally
+            const li = document.createElement('li');
+            li.innerHTML = `<a href="${chapter.link}" target="_blank">${chapter.title}</a>`;
+            listContainer.appendChild(li);
+          }
         }
       } else {
         listContainer.innerHTML = '<li>No chapters found.</li>';
