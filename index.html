@@ -12,7 +12,6 @@
 ================================ */
 
 :root {
-  /* Daylight Mode Colors */
   --bg-color: #f4f7fc;
   --text-color: #1e293b;
   --header-bg: linear-gradient(120deg, #1e293b, #3b5998);
@@ -23,7 +22,6 @@
   --nav-bg: #172554;
 }
 
-/* Moonlight (Dark) Mode Colors */
 body.dark-mode {
   --bg-color: #0f172a; 
   --text-color: #f1f5f9; 
@@ -352,21 +350,6 @@ nav button.active {
   margin: 10px 0;
 }
 
-.exam-date {
-  color: #fbbf24;
-  font-size: 23px;
-  font-weight: 900;
-  margin: 12px 0 25px;
-}
-
-.countdown-grid {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 20px auto;
-}
-
 .count-box {
   min-width: 105px;
   padding: 18px 12px;
@@ -393,11 +376,6 @@ nav button.active {
   font-weight: bold;
   font-size: 18px;
   margin-top: 20px;
-}
-
-.countdown-subtitle {
-  color: #dbeafe;
-  margin-top: 8px;
 }
 
 /* ===============================
@@ -433,7 +411,6 @@ nav button.active {
   max-height: 250px; 
 }
 
-/* Hover effect for the card */
 .card:hover {
   max-height: 1200px; 
   box-shadow: 0 8px 25px rgba(0,0,0,0.15);
@@ -503,7 +480,7 @@ body.dark-mode .card:hover {
 }
 
 /* ===============================
-   DOWNLOAD SERIES
+   DOWNLOAD SERIES & LAB & FOOTER
 ================================ */
 
 .download-card {
@@ -517,16 +494,7 @@ body.dark-mode .card:hover {
   flex-wrap: wrap;
   gap: 12px;
   box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-  transition: background 0.3s;
 }
-
-body.dark-mode .download-card {
-  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
-}
-
-/* ===============================
-   3D PHYSICS LAB
-================================ */
 
 .lab-box {
   background: #172554;
@@ -539,14 +507,6 @@ body.dark-mode .download-card {
 .lab-box h2 {
   color: #fbbf24;
 }
-
-.lab-box p {
-  margin: 12px auto;
-}
-
-/* ===============================
-   FOOTER
-================================ */
 
 footer {
   background: #111827;
@@ -577,7 +537,6 @@ footer strong {
   .top-counter { padding: 10px 8px; font-size: 10px; }
   .top-counter span { font-size: 13px; }
   
-  /* On mobile, make cards always expanded because there is no mouse hover */
   .card { max-height: none; }
   .hover-content { max-height: none; opacity: 1; margin-top: 15px; }
 
@@ -601,12 +560,7 @@ footer strong {
 
 <body>
 
-<!-- ===============================
-     THEME & MUSIC PLAYER
-================================ -->
-
 <button id="theme-btn" onclick="toggleTheme()">🌙</button>
-
 <audio id="bg-music"></audio>
 
 <div id="music-controls">
@@ -617,56 +571,34 @@ footer strong {
   <button onclick="playNext()" title="Next">⏭️</button>
 </div>
 
-
-<!-- ===============================
-     TOP RUNNING EXAM BANNER
-================================ -->
-
 <div class="top-exam-banner">
   <div class="top-counter">
     <span id="bannerDays">000</span>
     CLASS 10<br>DAYS LEFT
   </div>
-
   <div class="ticker-window">
     <div class="ticker-track">
       <span>
         ⏳ TIME IS RUNNING OUT! START YOUR PRACTICE TODAY! • 
         GRADE 10 BOARD EXAM: 22 FEBRUARY 2027 • 
         GRADE 12 PHYSICS BOARD EXAM: 16 FEBRUARY 2027 • 
-        PRACTICE DAILY! • REVISE EVERY CHAPTER! • 
-        YOUR SUCCESS STARTS TODAY!
+        PRACTICE DAILY! • REVISE EVERY CHAPTER!
       </span>
       <span>
         ⏳ TIME IS RUNNING OUT! START YOUR PRACTICE TODAY! • 
         GRADE 10 BOARD EXAM: 22 FEBRUARY 2027 • 
         GRADE 12 PHYSICS BOARD EXAM: 16 FEBRUARY 2027 • 
-        PRACTICE DAILY! • REVISE EVERY CHAPTER! • 
-        YOUR SUCCESS STARTS TODAY!
+        PRACTICE DAILY! • REVISE EVERY CHAPTER!
       </span>
     </div>
   </div>
 </div>
 
-
-<!-- ===============================
-     HEADER
-================================ -->
-
 <header>
-  <div class="logo">
-    PHYSICS <span>WITH JB</span>
-  </div>
+  <div class="logo">PHYSICS <span>WITH JB</span></div>
   <p>Explore Physics Beyond the Classroom</p>
-  <div class="teacher-name">
-    JAGNOOR SINGH | PHYSICS EDUCATOR
-  </div>
+  <div class="teacher-name">JAGNOOR SINGH | PHYSICS EDUCATOR</div>
 </header>
-
-
-<!-- ===============================
-     NAVIGATION MENU
-================================ -->
 
 <nav>
   <button class="active" onclick="showSection('home',this)">HOME</button>
@@ -679,11 +611,6 @@ footer strong {
   <button onclick="showSection('lab',this)">3D PHYSICS LAB</button>
   <button onclick="showSection('quiz',this)">PHYSICS QUIZ</button>
 </nav>
-
-
-<!-- ===============================
-     WEBSITE CONTENT
-================================ -->
 
 <div class="container">
 
@@ -706,15 +633,13 @@ footer strong {
   </div>
 </section>
 
-
 <!-- GRADE 9 -->
 <section id="grade9" class="page-section">
   <h2 class="section-heading">GRADE 9 PHYSICS</h2>
-  
   <div class="cards">
     <div class="card">
       <h3>NOTES</h3>
-      <p>Chapter-wise comprehensive notes for quick revision. <strong>(Hover to view chapters)</strong></p>
+      <p>Chapter-wise comprehensive notes for quick revision. <strong>(Hover to view)</strong></p>
       <div class="hover-content">
         <ul>
           <li><a href="#" target="_blank">1. Describing Motion Around Us</a></li>
@@ -724,7 +649,7 @@ footer strong {
         </ul>
       </div>
     </div>
-
+    
     <div class="card">
       <h3>QUESTION PRACTICE</h3>
       <p>Practice questions to strengthen your concepts. <strong>(Hover to view)</strong></p>
@@ -802,11 +727,10 @@ footer strong {
   </div>
 </section>
 
-
 <!-- GRADE 10 -->
 <section id="grade10" class="page-section">
   <h2 class="section-heading">GRADE 10 PHYSICS</h2>
-
+  
   <div class="countdown-section">
     <p class="label">GRADE 10 BOARD EXAM COUNTDOWN</p>
     <h2>22 FEBRUARY 2027</h2>
@@ -820,15 +744,12 @@ footer strong {
   </div>
   
   <div class="cards">
-    <div class="card">
+    <div class="card" style="grid-column: 1 / -1;">
       <h3>NOTES</h3>
       <p>Chapter-wise comprehensive notes for quick revision. <strong>(Hover to view chapters)</strong></p>
       <div class="hover-content">
-        <ul>
-          <li><a href="#" target="_blank">1. Light – Reflection and Refraction</a></li>
-          <li><a href="#" target="_blank">2. The Human Eye and the Colourful World</a></li>
-          <li><a href="#" target="_blank">3. Electricity</a></li>
-          <li><a href="#" target="_blank">4. Magnetic Effects of Electric Current</a></li>
+        <ul id="firebase-chapters-10" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+          <li style="color: #64748b;">Loading chapters from database...</li>
         </ul>
       </div>
     </div>
@@ -909,15 +830,13 @@ footer strong {
   </div>
 </section>
 
-
 <!-- GRADE 11 -->
 <section id="grade11" class="page-section">
   <h2 class="section-heading">GRADE 11 PHYSICS</h2>
-  
   <div class="cards">
     <div class="card">
       <h3>NOTES</h3>
-      <p>Chapter-wise comprehensive notes for quick revision. <strong>(Hover to view chapters)</strong></p>
+      <p>Chapter-wise comprehensive notes for quick revision. <strong>(Hover to view)</strong></p>
       <div class="hover-content">
         <ul>
           <li><a href="#" target="_blank">1. Units and Measurements</a></li>
@@ -1030,11 +949,10 @@ footer strong {
   </div>
 </section>
 
-
 <!-- GRADE 12 CBSE -->
 <section id="grade12" class="page-section">
   <h2 class="section-heading">GRADE 12 PHYSICS – CBSE BOARD PREPARATION</h2>
-
+  
   <div class="countdown-section">
     <p class="label">GRADE 12 BOARD EXAM COUNTDOWN</p>
     <h2>16 FEBRUARY 2027</h2>
@@ -1052,13 +970,11 @@ footer strong {
   </p>
 
   <div class="cards">
-    <!-- THIS IS THE CARD CONNECTED TO FIREBASE -->
     <div class="card" style="grid-column: 1 / -1;">
       <h3>NOTES (ALL CHAPTERS)</h3>
-      <p>Chapter-wise comprehensive notes for quick revision. <strong>(Hover to view all chapters)</strong></p>
+      <p>Chapter-wise comprehensive notes for quick revision. <strong>(Hover to view chapters)</strong></p>
       <div class="hover-content">
         <ul id="firebase-chapters" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
-          <!-- The JavaScript will automatically put the database links here! -->
           <li style="color: #64748b;">Loading chapters from database...</li>
         </ul>
       </div>
@@ -1158,11 +1074,9 @@ footer strong {
   </div>
 </section>
 
-
 <!-- GRADE 12 ENTRANCE -->
 <section id="entrance" class="page-section">
   <h2 class="section-heading">GRADE 12 ENTRANCE EXAM PREPARATION</h2>
-  
   <div class="cards">
     <div class="card">
       <h3>NOTES</h3>
@@ -1251,7 +1165,6 @@ footer strong {
   </div>
 </section>
 
-
 <!-- DOWNLOAD SERIES -->
 <section id="downloads" class="page-section">
   <h2 class="section-heading">DOWNLOAD STUDY MATERIAL</h2>
@@ -1262,7 +1175,6 @@ footer strong {
   <div class="download-card"><strong>Important Derivations</strong><a href="#" class="resource-link">ADD DRIVE LINK</a></div>
   <div class="download-card"><strong>Numerical Practice Series</strong><a href="#" class="resource-link">ADD DRIVE LINK</a></div>
 </section>
-
 
 <!-- 3D PHYSICS LAB -->
 <section id="lab" class="page-section">
@@ -1277,10 +1189,8 @@ footer strong {
 <!-- PHYSICS QUIZ SECTION -->
 <section id="quiz" class="page-section">
   <h2 class="section-heading">TEST YOUR KNOWLEDGE</h2>
-  
   <div class="card" style="max-width: 600px; margin: 0 auto; max-height: none;">
     
-    <!-- Question 1 -->
     <div id="q1" style="margin-bottom: 20px;">
       <h3>1. What is the SI unit of Electric Charge?</h3>
       <button class="resource-link" onclick="checkAnswer('q1', 'wrong')">A) Volt</button>
@@ -1289,7 +1199,6 @@ footer strong {
       <p id="q1-result" style="font-weight: bold; margin-top: 10px;"></p>
     </div>
 
-    <!-- Question 2 -->
     <div id="q2" style="margin-bottom: 20px;">
       <h3>2. Which law states that force is inversely proportional to the square of distance?</h3>
       <button class="resource-link" onclick="checkAnswer('q2', 'wrong')">A) Newton's Law</button>
@@ -1298,7 +1207,6 @@ footer strong {
       <p id="q2-result" style="font-weight: bold; margin-top: 10px;"></p>
     </div>
 
-    <!-- Question 3 -->
     <div id="q3" style="margin-bottom: 20px;">
       <h3>3. What happens to the current if resistance increases?</h3>
       <button class="resource-link" onclick="checkAnswer('q3', 'correct')">A) Current Decreases</button>
@@ -1312,11 +1220,6 @@ footer strong {
 
 </div>
 
-
-<!-- ===============================
-     FOOTER
-================================ -->
-
 <footer>
   <h3>PHYSICS WITH JB</h3>
   <p>Learn Physics with Concepts, Logic and Practice.</p>
@@ -1324,45 +1227,46 @@ footer strong {
   <p style="margin-top:12px;font-size:12px">© 2026 Physics With JB. All Rights Reserved.</p>
 </footer>
 
-
-<!-- ===============================
-     JAVASCRIPT
-================================ -->
-
 <script>
 /* ===============================
    FIREBASE DATABASE CONNECTION
 ================================ */
-// This connects to your specific Firebase Realtime Database
-const databaseURL = "https://physicswithjb-f84c4-default-rtdb.asia-southeast1.firebasedatabase.app/grade12.json";
+const baseURL = "https://physicswithjb-f84c4-default-rtdb.asia-southeast1.firebasedatabase.app/";
 
-// This function fetches the data and creates the HTML links
-fetch(databaseURL)
-  .then(response => response.json())
-  .then(data => {
-    const listContainer = document.getElementById('firebase-chapters');
-    listContainer.innerHTML = ''; // Clear the "Loading..." text
+// Function to fetch and display chapters
+function loadChapters(gradeName, listElementId) {
+  const url = `${baseURL}${gradeName}.json`;
+  const listContainer = document.getElementById(listElementId);
+  
+  if (!listContainer) return;
 
-    if (data) {
-      // Loop through all the chapters found in the database
-      for (const key in data) {
-        const chapter = data[key];
-        
-        // Create a new list item for each chapter
-        const li = document.createElement('li');
-        li.innerHTML = `<a href="${chapter.link}" target="_blank">${chapter.title}</a>`;
-        
-        // Add it to the page
-        listContainer.appendChild(li);
+  fetch(url)
+    .then(response => response.json())
+    .then(data => {
+      listContainer.innerHTML = ''; // Clear loading text
+
+      if (data) {
+        for (const key in data) {
+          const chapter = data[key];
+          const li = document.createElement('li');
+          li.innerHTML = `<a href="${chapter.link}" target="_blank">${chapter.title}</a>`;
+          listContainer.appendChild(li);
+        }
+      } else {
+        listContainer.innerHTML = '<li>No chapters found.</li>';
       }
-    } else {
-      listContainer.innerHTML = '<li>No chapters found in database.</li>';
-    }
-  })
-  .catch(error => {
-    console.error('Error fetching data:', error);
-    document.getElementById('firebase-chapters').innerHTML = '<li>Error loading data.</li>';
-  });
+    })
+    .catch(error => {
+      console.error('Error fetching data:', error);
+      listContainer.innerHTML = '<li>Error loading data.</li>';
+    });
+}
+
+// Load Grade 12 chapters into the grade12 list
+loadChapters('grade12', 'firebase-chapters');
+
+// Load Grade 10 chapters into the grade10 list
+loadChapters('grade10', 'firebase-chapters-10');
 
 
 /* ===============================
@@ -1450,7 +1354,6 @@ function showSection(sectionId, button) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-
 /* ===============================
    ENTER PHYSICS LAB BUTTON
 ================================ */
@@ -1458,7 +1361,6 @@ function startLab() {
   const labButton = document.querySelector('nav button:last-child');
   showSection('lab', labButton);
 }
-
 
 /* ===============================
    LIVE COUNTDOWN SYSTEM
@@ -1511,7 +1413,6 @@ function updateCountdowns() {
 
 updateCountdowns();
 setInterval(updateCountdowns, 1000);
-
 
 /* ===============================
    QUIZ LOGIC
