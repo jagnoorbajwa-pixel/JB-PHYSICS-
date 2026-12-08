@@ -138,11 +138,34 @@ html {
   border-bottom: 3px solid #fbbf24;
 }
 
+.top-counter {
+  flex-shrink: 0;
+  background: #dc2626;
+  color: white;
+  padding: 12px 15px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  z-index: 2;
+  animation: flashCounter 1s infinite;
+  line-height: 1.2;
+}
+
+.top-counter span {
+  display: block;
+  font-size: 18px;
+}
+
+@keyframes flashCounter {
+  0%, 100% { background: #dc2626; color: white; }
+  50% { background: #fbbf24; color: #111827; }
+}
+
 .ticker-window {
   flex: 1;
   overflow: hidden;
   white-space: nowrap;
-  padding: 15px 0; 
 }
 
 .ticker-track {
@@ -305,7 +328,7 @@ nav button.active {
 }
 
 /* ===============================
-   COUNTDOWN MAIN SECTION (Used in Grade Tabs)
+   COUNTDOWN MAIN SECTION
 ================================ */
 
 .countdown-section {
@@ -551,6 +574,8 @@ footer strong {
   .count-box { min-width: 72px; padding: 13px 8px; }
   .count-box strong { font-size: 26px; }
   .ticker-track span { font-size: 13px; }
+  .top-counter { padding: 10px 8px; font-size: 10px; }
+  .top-counter span { font-size: 13px; }
   
   /* On mobile, make cards always expanded because there is no mouse hover */
   .card { max-height: none; }
@@ -598,6 +623,11 @@ footer strong {
 ================================ -->
 
 <div class="top-exam-banner">
+  <div class="top-counter">
+    <span id="bannerDays">000</span>
+    CLASS 10<br>DAYS LEFT
+  </div>
+
   <div class="ticker-window">
     <div class="ticker-track">
       <span>
@@ -647,7 +677,7 @@ footer strong {
   <button onclick="showSection('entrance',this)">GRADE 12 ENTRANCE</button>
   <button onclick="showSection('downloads',this)">DOWNLOAD SERIES</button>
   <button onclick="showSection('lab',this)">3D PHYSICS LAB</button>
-
+  <button onclick="showSection('quiz',this)">PHYSICS QUIZ</button>
 </nav>
 
 
@@ -1020,48 +1050,20 @@ footer strong {
   <p style="text-align: center; color: #dc2626; font-weight: bold; font-size: 16px; margin: 20px 0;">
     ⚠️ Please Read Only. Do not download or distribute these notes.
   </p>
-<div class="cards">
+
+  <div class="cards">
+    <!-- THIS IS THE CARD CONNECTED TO FIREBASE -->
     <div class="card" style="grid-column: 1 / -1;">
       <h3>NOTES (ALL CHAPTERS)</h3>
       <p>Chapter-wise comprehensive notes for quick revision. <strong>(Hover to view all chapters)</strong></p>
       <div class="hover-content">
-        <ul style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
-          
-          <li><a href="https://drive.google.com/drive/folders/1ay5xWiC8fKahTVv7UJChJFP50a6clXuI?usp=sharing" target="_blank">1. Electric Charges and Fields</a></li>
-          
-          <li><a href="https://drive.google.com/drive/folders/1LRv1GkYuKtcZ7wrF3oi-3HgWmM_WTsBa?usp=sharing" target="_blank">2. Electrostatic Potential and Capacitance</a></li>
-          
-          <li><a href="https://drive.google.com/drive/folders/1h5GNzY2dDLCmwj9dqfDTZ1zhyPEDyjnX?usp=sharing" target="_blank">3. Current Electricity</a></li>
-          
-          <li><a href="https://drive.google.com/drive/folders/1DR8cZKkZr8gRdlffg7UmKQB0jAznkedj?usp=sharing" target="_blank">4. Moving Charges and Magnetism</a></li>
-          
-          <li><a href="https://drive.google.com/drive/folders/1KKtD5k-9OA000ZUbXJ0UbojhAJipJSTw?usp=sharing" target="_blank">5. Magnetism and Matter</a></li>
-          
-          <li><a href="https://drive.google.com/drive/folders/18MOTqePs9E8k7khkx3gee0sPHP_RoUAX?usp=sharing" target="_blank">6. Electromagnetic Induction</a></li>
-          
-          <!-- ALTERNATING CURRENT - UPDATED LINK -->
-          <li><a href="https://drive.google.com/drive/folders/1mGXGlxA9N-WGkEJobAONB3MXyKFvJYSA?usp=drive_link" target="_blank">7. Alternating Current</a></li>
-          
-          <li><a href="https://drive.google.com/drive/folders/1QqECklXx_143PEWn4Cw0l_96xJMc0dXg?usp=sharing" target="_blank">8. Electromagnetic Waves</a></li>
-          
-          <li><a href="https://drive.google.com/drive/folders/12CGIfDbjgduVMhkw8Sq557y3J3QVE6yF?usp=sharing" target="_blank">9. Ray Optics and Optical Instruments</a></li>
-          
-          <li><a href="https://drive.google.com/drive/folders/1Pc4RybWATaX8_P-rbmWTrxjlLNZ0_z2M?usp=drive_link" target="_blank">10. Wave Optics</a></li>
-          
-          <li><a href="https://drive.google.com/drive/folders/1_ynt8hyB4LhUkZZV_CuAnWU6s-AzoNn2?usp=sharing" target="_blank">11. Dual Nature of Radiation and Matter</a></li>
-          
-          <li><a href="https://drive.google.com/drive/folders/18WK1uLF0UB3zJB0C7yVWYh37DmizX43p?usp=sharing" target="_blank">12. Atoms</a></li>
-          
-          <li><a href="https://drive.google.com/drive/folders/1WxCzo88XsulaQE8qW3ACGozY1UqoDyQ8?usp=sharing" target="_blank">13. Nuclei</a></li>
-          
-          <li><a href="https://drive.google.com/drive/folders/146JWHJZ95e_oArm7Unv936cHjCothZhW?usp=sharing" target="_blank">14. Semiconductor Electronics</a></li>
-          
-          <li><a href="https://drive.google.com/drive/folders/15BvijwwuI0yrQVqRCyiVjgjFR1YnHhDv?usp=sharing" target="_blank">Previous Year Question Papers (2025-2026)</a></li>
-
+        <ul id="firebase-chapters" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+          <!-- The JavaScript will automatically put the database links here! -->
+          <li style="color: #64748b;">Loading chapters from database...</li>
         </ul>
       </div>
     </div>
-</div>
+
     <div class="card">
       <h3>QUESTION PRACTICE</h3>
       <p>Practice questions to strengthen your concepts. <strong>(Hover to view)</strong></p>
@@ -1272,7 +1274,43 @@ footer strong {
   </div>
 </section>
 
+<!-- PHYSICS QUIZ SECTION -->
+<section id="quiz" class="page-section">
+  <h2 class="section-heading">TEST YOUR KNOWLEDGE</h2>
+  
+  <div class="card" style="max-width: 600px; margin: 0 auto; max-height: none;">
+    
+    <!-- Question 1 -->
+    <div id="q1" style="margin-bottom: 20px;">
+      <h3>1. What is the SI unit of Electric Charge?</h3>
+      <button class="resource-link" onclick="checkAnswer('q1', 'wrong')">A) Volt</button>
+      <button class="resource-link" onclick="checkAnswer('q1', 'correct')">B) Coulomb</button>
+      <button class="resource-link" onclick="checkAnswer('q1', 'wrong')">C) Ampere</button>
+      <p id="q1-result" style="font-weight: bold; margin-top: 10px;"></p>
+    </div>
 
+    <!-- Question 2 -->
+    <div id="q2" style="margin-bottom: 20px;">
+      <h3>2. Which law states that force is inversely proportional to the square of distance?</h3>
+      <button class="resource-link" onclick="checkAnswer('q2', 'wrong')">A) Newton's Law</button>
+      <button class="resource-link" onclick="checkAnswer('q2', 'wrong')">B) Ohm's Law</button>
+      <button class="resource-link" onclick="checkAnswer('q2', 'correct')">C) Coulomb's Law</button>
+      <p id="q2-result" style="font-weight: bold; margin-top: 10px;"></p>
+    </div>
+
+    <!-- Question 3 -->
+    <div id="q3" style="margin-bottom: 20px;">
+      <h3>3. What happens to the current if resistance increases?</h3>
+      <button class="resource-link" onclick="checkAnswer('q3', 'correct')">A) Current Decreases</button>
+      <button class="resource-link" onclick="checkAnswer('q3', 'wrong')">B) Current Increases</button>
+      <button class="resource-link" onclick="checkAnswer('q3', 'wrong')">C) Current Stays the Same</button>
+      <p id="q3-result" style="font-weight: bold; margin-top: 10px;"></p>
+    </div>
+
+  </div>
+</section>
+
+</div>
 
 
 <!-- ===============================
@@ -1292,6 +1330,40 @@ footer strong {
 ================================ -->
 
 <script>
+/* ===============================
+   FIREBASE DATABASE CONNECTION
+================================ */
+// This connects to your specific Firebase Realtime Database
+const databaseURL = "https://physicswithjb-f84c4-default-rtdb.asia-southeast1.firebasedatabase.app/grade12.json";
+
+// This function fetches the data and creates the HTML links
+fetch(databaseURL)
+  .then(response => response.json())
+  .then(data => {
+    const listContainer = document.getElementById('firebase-chapters');
+    listContainer.innerHTML = ''; // Clear the "Loading..." text
+
+    if (data) {
+      // Loop through all the chapters found in the database
+      for (const key in data) {
+        const chapter = data[key];
+        
+        // Create a new list item for each chapter
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="${chapter.link}" target="_blank">${chapter.title}</a>`;
+        
+        // Add it to the page
+        listContainer.appendChild(li);
+      }
+    } else {
+      listContainer.innerHTML = '<li>No chapters found in database.</li>';
+    }
+  })
+  .catch(error => {
+    console.error('Error fetching data:', error);
+    document.getElementById('firebase-chapters').innerHTML = '<li>Error loading data.</li>';
+  });
+
 
 /* ===============================
    DAY / NIGHT MODE TOGGLE
@@ -1389,12 +1461,12 @@ function startLab() {
 
 
 /* ===============================
-   LIVE COUNTDOWN SYSTEM (MULTIPLE DATES)
+   LIVE COUNTDOWN SYSTEM
 ================================ */
 function updateCountdowns() {
   const now = new Date().getTime();
 
-  // 1. Grade 10 Exam Date: 22 Feb 2027
+  // Grade 10 Exam Date: 22 Feb 2027
   const examDate10 = new Date(2027, 1, 22, 0, 0, 0).getTime();
   let diff10 = examDate10 - now;
   
@@ -1404,18 +1476,19 @@ function updateCountdowns() {
     const m = Math.floor((diff10 / (1000 * 60)) % 60);
     const s = Math.floor((diff10 / 1000) % 60);
     
-    // Grade 10 tab countdown
+    document.getElementById('bannerDays').textContent = String(d).padStart(3, '0');
     document.getElementById('days10').textContent = d;
     document.getElementById('hours10').textContent = String(h).padStart(2, '0');
     document.getElementById('minutes10').textContent = String(m).padStart(2, '0');
     document.getElementById('seconds10').textContent = String(s).padStart(2, '0');
   } else {
+    document.getElementById('bannerDays').textContent = '000';
     document.querySelectorAll('#grade10 .countdown-grid').forEach(grid => {
       grid.innerHTML = '<h2>EXAM DAY HAS ARRIVED!</h2>';
     });
   }
 
-  // 2. Grade 12 Exam Date: 16 Feb 2027
+  // Grade 12 Exam Date: 16 Feb 2027
   const examDate12 = new Date(2027, 1, 16, 0, 0, 0).getTime();
   let diff12 = examDate12 - now;
 
@@ -1425,7 +1498,6 @@ function updateCountdowns() {
     const m = Math.floor((diff12 / (1000 * 60)) % 60);
     const s = Math.floor((diff12 / 1000) % 60);
 
-    // Grade 12 tab countdown
     document.getElementById('days12').textContent = d;
     document.getElementById('hours12').textContent = String(h).padStart(2, '0');
     document.getElementById('minutes12').textContent = String(m).padStart(2, '0');
@@ -1441,6 +1513,20 @@ updateCountdowns();
 setInterval(updateCountdowns, 1000);
 
 
+/* ===============================
+   QUIZ LOGIC
+================================ */
+function checkAnswer(questionId, status) {
+  const resultElement = document.getElementById(questionId + '-result');
+  
+  if (status === 'correct') {
+    resultElement.textContent = "✅ Correct! Great job!";
+    resultElement.style.color = "#16a34a"; 
+  } else {
+    resultElement.textContent = "❌ Incorrect. Try again!";
+    resultElement.style.color = "#dc2626"; 
+  }
+}
 
 </script>
 
